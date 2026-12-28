@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ultra City</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-7uQQ2zUS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAWfnnHk.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="box" hidden></div>
+    <p id="loading">Cargando ciudad…</p>
+    <div id="hud" hidden>
+      <div class="top">
+        <div class="left">
+          <section id="resources" class="steel" aria-label="Recursos">
+            <div>
+              <i class="icon i-money" aria-hidden="true"></i>
+              <span class="label">Dinero</span><b id="money"></b><span class="cap" id="money-cap"></span><em id="money-rate"></em>
+            </div>
+            <div id="supplies-row">
+              <i class="icon i-supplies" aria-hidden="true"></i>
+              <span class="label">Suministros</span><b id="supplies"></b><span class="cap" id="supplies-cap"></span><em id="supplies-rate"></em>
+            </div>
+            <div>
+              <i class="icon i-material" aria-hidden="true"></i>
+              <span class="label">Material</span><b id="material"></b><span class="cap" id="material-cap"></span><em id="material-rate"></em>
+            </div>
+            <div>
+              <i class="icon i-reputation" aria-hidden="true"></i>
+              <span class="label">Reputación</span><b id="reputation"></b><span class="cap"></span><em id="reputation-rate"></em>
+            </div>
+            <div>
+              <i class="icon i-people" aria-hidden="true"></i>
+              <span class="label">Gente</span><b id="people"></b><span class="cap" id="people-cap"></span><em id="people-held" class="bad"></em>
+            </div>
+          </section>
+          <section id="cells" class="steel" aria-label="Calabozo" hidden>
+            <header><i class="icon i-cell" aria-hidden="true"></i><strong>Calabozo: <span id="inmates"></span></strong><span id="next-out"></span></header>
+            <div class="actions"><button id="bail-one" class="recruit"></button><button id="bail-all" class="recruit"></button></div>
+          </section>
+        </div>
+        <section id="meter" class="steel" role="meter" aria-label="Medidor de liada" aria-valuemin="0" aria-valuemax="100" data-tier="0">
+          <header><i class="icon i-siren" aria-hidden="true"></i><h1>Medidor de liada</h1><strong id="tier"></strong></header>
+          <div class="track"><div id="heat"></div></div>
+          <ol id="tiers"></ol>
+        </section>
+        <div class="side">
+          <section id="calendar" class="paper" aria-label="Calendario">
+            <div id="clock"><i class="icon" aria-hidden="true"></i><span id="moment"></span><b id="hour"></b></div>
+            <ol id="days" aria-hidden="true"></ol>
+            <p id="derby"></p>
+          </section>
+          <section id="score" class="steel" aria-label="Sedes">
+            <div class="veteranos"><span>Sede de Los Veteranos</span><div class="bar"><div id="mine"></div></div></div>
+            <div class="cantera"><span>Sede de La Cantera</span><div class="bar"><div id="theirs"></div></div></div>
+            <div class="heat"><span>Liada de La Cantera</span><em id="rival-tier"></em><div class="bar"><div id="rival-heat"></div></div></div>
+          </section>
+          <section id="pact" class="steel" aria-label="Pactadas">
+            <button id="pact-open"><i class="icon i-fist" aria-hidden="true"></i><span>Retar a La Cantera</span><kbd>P</kbd></button>
+            <strong id="pact-title" hidden></strong>
+            <span id="pact-info" hidden></span>
+            <div id="turnout" hidden>
+              <div class="options">
+                <button id="turnout-fair" class="option"></button>
+                <button id="turnout-none" class="option">No ir</button>
+                <button id="turnout-betray" class="option"></button>
+              </div>
+              <span id="turnout-cost"></span>
+            </div>
+            <button id="pact-look" class="option" hidden></button>
+          </section>
+        </div>
+      </div>
+
+      <p id="alert" role="status"></p>
+
+      <section id="duel" aria-label="Pactada" hidden>
+        <div class="veteranos"><i class="crest veteranos" aria-hidden="true"></i><span>Los Veteranos</span><b id="duel-veteranos"></b></div>
+        <strong id="duel-state"></strong>
+        <div class="cantera"><b id="duel-cantera"></b><span>La Cantera</span><i class="crest cantera" aria-hidden="true"></i></div>
+      </section>
+
+      <section id="challenge" class="paper" role="alertdialog" aria-labelledby="challenge-title" hidden>
+        <i class="crest cantera" aria-hidden="true"></i>
+        <strong id="challenge-title"></strong>
+        <span id="challenge-text"></span>
+        <div class="options"><button id="challenge-yes" class="recruit">Aceptar</button><button id="challenge-no" class="option"></button></div>
+      </section>
+
+      <section id="pact-menu" class="paper" role="dialog" aria-labelledby="pact-menu-title" hidden>
+        <header><i class="icon i-fist" aria-hidden="true"></i><h2 id="pact-menu-title">Pelea pactada</h2><button id="pact-close" class="option" aria-label="Cerrar"><i class="icon i-close" aria-hidden="true"></i></button></header>
+        <p>En el claro del bosque, sin policía. Si La Cantera se raja, pierde reputación.</p>
+        <div id="pact-sizes" class="options"></div>
+        <div id="pact-when">
+          <button id="pact-earlier" class="option" aria-label="Una hora antes"><i class="icon i-minus" aria-hidden="true"></i></button>
+          <div><b id="pact-hour"></b><span id="pact-wait"></span></div>
+          <button id="pact-later" class="option" aria-label="Una hora después"><i class="icon i-plus" aria-hidden="true"></i></button>
+        </div>
+        <span id="pact-prize"></span>
+        <div class="foot"><button id="pact-send" class="recruit">Lanzar el reto</button><span id="pact-problem"></span></div>
+      </section>
+
+      <p id="hint" hidden></p>
+      <p id="notice" role="status"></p>
+
+      <div class="bottom">
+        <section id="minimap" class="steel" aria-label="Minimapa"><canvas></canvas></section>
+        <section id="place" class="panel steel" hidden></section>
+        <section id="squad" class="panel steel">
+          <header><i class="crest veteranos" aria-hidden="true"></i><strong id="count"></strong></header>
+          <div id="kinds"></div>
+          <div id="morale" hidden>
+            <i class="icon i-morale" aria-hidden="true"></i>
+            <span>Moral</span>
+            <div class="bar"><div id="morale-fill"></div></div>
+            <b id="morale-value"></b>
+          </div>
+        </section>
+        <nav id="build" aria-label="Construir"></nav>
+      </div>
+
+      <div id="ending" role="dialog" aria-labelledby="ending-title" hidden>
+        <div class="sheet paper">
+          <h2 id="ending-title"></h2>
+          <p id="ending-text"></p>
+          <table id="stats"></table>
+          <button id="again" class="recruit">Revancha</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
