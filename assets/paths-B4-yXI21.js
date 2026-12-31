@@ -1,0 +1,1 @@
+var e=new URL(`paths-cSLkua1n.bin`,import.meta.url).href;export{e as default};

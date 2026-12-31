@@ -52,3 +52,9 @@ All sources are CC0 1.0. Everything not listed here (graffiti, posters, signs, r
 
 Barlow and Big Shoulders Display, SIL Open Font License 1.1, through `@fontsource`.
 - Human Base Meshes 1.4.1, Blender Studio, CC0, download.blender.org (body shapes of the people)
+
+# Puente de Vallecas
+
+- Map: (c) OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
+- Outlines and floors: (c) Direccion General del Catastro
+- Heights and aerial photo: MDSnE2,5 and PNOA, (c) Instituto Geografico Nacional, CC BY 4.0

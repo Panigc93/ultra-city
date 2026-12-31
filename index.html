@@ -4,88 +4,102 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ultra City</title>
-    <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-7uQQ2zUS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CAWfnnHk.css">
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-Dkz4IlZc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-d2Tfuzvg.css">
   </head>
   <body>
     <canvas id="view"></canvas>
     <canvas id="overlay"></canvas>
     <div id="box" hidden></div>
-    <p id="loading">Cargando ciudad…</p>
+    <form id="menu" hidden></form>
+    <div id="loading" class="curtain" hidden>
+      <h1 id="load-place"></h1>
+      <div id="versus" class="facing"></div>
+      <p id="load-tip"></p>
+      <div class="progress">
+        <div class="bar"><div id="load-bar"></div></div>
+        <p id="load-text" role="status">Abriendo la persiana</p>
+      </div>
+    </div>
+    <div id="standoff" class="curtain" role="status" hidden>
+      <h1 id="standoff-title"></h1>
+      <div id="standoff-sides" class="facing"></div>
+      <p id="standoff-text"></p>
+    </div>
     <div id="hud" hidden>
       <div class="top">
         <div class="left">
           <section id="resources" class="steel" aria-label="Recursos">
-            <div>
-              <i class="icon i-money" aria-hidden="true"></i>
-              <span class="label">Dinero</span><b id="money"></b><span class="cap" id="money-cap"></span><em id="money-rate"></em>
-            </div>
-            <div id="supplies-row">
-              <i class="icon i-supplies" aria-hidden="true"></i>
-              <span class="label">Suministros</span><b id="supplies"></b><span class="cap" id="supplies-cap"></span><em id="supplies-rate"></em>
-            </div>
-            <div>
-              <i class="icon i-material" aria-hidden="true"></i>
-              <span class="label">Material</span><b id="material"></b><span class="cap" id="material-cap"></span><em id="material-rate"></em>
-            </div>
-            <div>
-              <i class="icon i-reputation" aria-hidden="true"></i>
-              <span class="label">Reputación</span><b id="reputation"></b><span class="cap"></span><em id="reputation-rate"></em>
-            </div>
-            <div>
-              <i class="icon i-people" aria-hidden="true"></i>
-              <span class="label">Gente</span><b id="people"></b><span class="cap" id="people-cap"></span><em id="people-held" class="bad"></em>
-            </div>
+          <div><i class="icon i-money" aria-hidden="true"></i><span class="sr">Dinero</span><b id="money"></b><span class="cap" id="money-cap"></span><em id="money-rate"></em></div>
+          <div id="supplies-row"><i class="icon i-supplies" aria-hidden="true"></i><span class="sr">Cerveza</span><b id="supplies"></b><span class="cap" id="supplies-cap"></span><em id="supplies-rate"></em></div>
+          <div><i class="icon i-material" aria-hidden="true"></i><span class="sr">Material</span><b id="material"></b><span class="cap" id="material-cap"></span><em id="material-rate"></em></div>
+          <div><i class="icon i-reputation" aria-hidden="true"></i><span class="sr">Reputación</span><b id="reputation"></b><em id="reputation-rate"></em></div>
+          <div><i class="icon i-people" aria-hidden="true"></i><span class="sr">Gente</span><b id="people"></b><span class="cap" id="people-cap"></span><em id="people-held"></em></div>
+          </section>
+          <section id="capo" class="steel" aria-label="Capo">
+            <button id="capo-find"><b id="capo-level"></b><span id="capo-jail" hidden></span></button>
+            <div id="abilities"></div>
+          </section>
+          <section id="levels" class="steel" aria-label="Niveles del capo" hidden>
+            <header><strong id="levels-title"></strong><button id="levels-close" class="option" aria-label="Cerrar"><i class="icon i-close" aria-hidden="true"></i></button></header>
+            <p id="levels-next"></p>
+            <div class="bar"><div id="levels-bar" class="fill"></div></div>
+            <table id="levels-table"></table>
+            <p class="note">Arenga: moral que sube. Chivatazo: metros que descubre y cuánto dura. Fianza: gente que saca de una vez.</p>
+            <p class="note">El nivel sube con vuestra reputación y no baja aunque la perdáis.</p>
+          </section>
+          <section id="guide" class="steel" aria-label="Guía" hidden>
+            <header><strong id="guide-title"></strong><span id="guide-count"></span></header>
+            <p id="guide-text" role="status"></p>
+            <div class="options"><button id="guide-show" class="option">Ver dónde</button><button id="guide-skip" class="option">Saltar paso</button><button id="guide-quit" class="option"></button></div>
           </section>
           <section id="cells" class="steel" aria-label="Calabozo" hidden>
             <header><i class="icon i-cell" aria-hidden="true"></i><strong>Calabozo: <span id="inmates"></span></strong><span id="next-out"></span></header>
             <div class="actions"><button id="bail-one" class="recruit"></button><button id="bail-all" class="recruit"></button></div>
           </section>
         </div>
-        <section id="meter" class="steel" role="meter" aria-label="Medidor de liada" aria-valuemin="0" aria-valuemax="100" data-tier="0">
-          <header><i class="icon i-siren" aria-hidden="true"></i><h1>Medidor de liada</h1><strong id="tier"></strong></header>
-          <div class="track"><div id="heat"></div></div>
-          <ol id="tiers"></ol>
+        <section id="meter" class="steel" role="meter" aria-label="Liada" aria-valuemin="0" aria-valuemax="100" data-tier="0">
+          <i class="icon i-siren" aria-hidden="true"></i>
+          <strong id="tier"></strong>
+          <div class="track"><div id="heat"></div><ol id="tiers"></ol></div>
+          <button id="lawyer" class="option"><i class="icon i-lawyer" aria-hidden="true"></i><b class="price" id="lawyer-fee"></b></button>
         </section>
         <div class="side">
-          <section id="calendar" class="paper" aria-label="Calendario">
-            <div id="clock"><i class="icon" aria-hidden="true"></i><span id="moment"></span><b id="hour"></b></div>
-            <ol id="days" aria-hidden="true"></ol>
-            <p id="derby"></p>
+          <section id="calendar" class="steel" aria-label="Calendario">
+            <div id="clock"><i class="icon" aria-hidden="true"></i><span id="moment"></span><b id="hour"></b><button id="derby" aria-expanded="false" aria-controls="brawl"></button></div>
+            <div id="speed" role="group" aria-label="Velocidad"></div>
+            <button id="menu-open" class="option" title="Menú de pausa (Esc)" aria-label="Menú de pausa"><i class="icon i-menu" aria-hidden="true"></i></button>
           </section>
           <section id="score" class="steel" aria-label="Sedes">
-            <div class="veteranos"><span>Sede de Los Veteranos</span><div class="bar"><div id="mine"></div></div></div>
-            <div class="cantera"><span>Sede de La Cantera</span><div class="bar"><div id="theirs"></div></div></div>
-            <div class="heat"><span>Liada de La Cantera</span><em id="rival-tier"></em><div class="bar"><div id="rival-heat"></div></div></div>
+            <i class="crest" data-mine aria-hidden="true"></i>
+            <div class="bar" id="mine-bar"><div id="mine"></div></div>
+            <div class="bar" id="theirs-bar"><div id="theirs"></div></div>
+            <i class="crest" data-theirs aria-hidden="true"></i>
           </section>
-          <section id="pact" class="steel" aria-label="Pactadas">
-            <button id="pact-open"><i class="icon i-fist" aria-hidden="true"></i><span>Retar a La Cantera</span><kbd>P</kbd></button>
-            <strong id="pact-title" hidden></strong>
-            <span id="pact-info" hidden></span>
-            <div id="turnout" hidden>
-              <div class="options">
-                <button id="turnout-fair" class="option"></button>
-                <button id="turnout-none" class="option">No ir</button>
-                <button id="turnout-betray" class="option"></button>
-              </div>
-              <span id="turnout-cost"></span>
-            </div>
-            <button id="pact-look" class="option" hidden></button>
+          <section id="brawl" class="steel" aria-label="Pelea del derbi" hidden>
+            <header><i class="icon i-fist" aria-hidden="true"></i><strong>Pelea del derbi</strong><button id="brawl-close" class="option" aria-label="Cerrar"><i class="icon i-close" aria-hidden="true"></i></button></header>
+            <p id="brawl-when"></p>
+            <div id="brawl-score"><i class="crest" data-mine aria-hidden="true"></i><b id="brawl-mine"></b><span id="brawl-state"></span><b id="brawl-theirs"></b><i class="crest" data-theirs aria-hidden="true"></i></div>
+            <p id="brawl-rules"></p>
+            <button id="brawl-look" class="option">Ver el sitio</button>
           </section>
         </div>
       </div>
 
+      <p id="frozen" role="status" hidden>En pausa<kbd>Espacio</kbd></p>
       <p id="alert" role="status"></p>
 
       <section id="duel" aria-label="Pactada" hidden>
-        <div class="veteranos"><i class="crest veteranos" aria-hidden="true"></i><span>Los Veteranos</span><b id="duel-veteranos"></b></div>
+        <div class="mine"><i class="crest" data-mine aria-hidden="true"></i><span data-mine="$"></span><b id="duel-mine"></b></div>
         <strong id="duel-state"></strong>
-        <div class="cantera"><b id="duel-cantera"></b><span>La Cantera</span><i class="crest cantera" aria-hidden="true"></i></div>
+        <div class="theirs"><b id="duel-theirs"></b><span data-theirs="$"></span><i class="crest" data-theirs aria-hidden="true"></i></div>
       </section>
 
+      <p id="duel-shapes" hidden></p>
+
       <section id="challenge" class="paper" role="alertdialog" aria-labelledby="challenge-title" hidden>
-        <i class="crest cantera" aria-hidden="true"></i>
+        <i class="crest" data-theirs aria-hidden="true"></i>
         <strong id="challenge-title"></strong>
         <span id="challenge-text"></span>
         <div class="options"><button id="challenge-yes" class="recruit">Aceptar</button><button id="challenge-no" class="option"></button></div>
@@ -93,8 +107,9 @@
 
       <section id="pact-menu" class="paper" role="dialog" aria-labelledby="pact-menu-title" hidden>
         <header><i class="icon i-fist" aria-hidden="true"></i><h2 id="pact-menu-title">Pelea pactada</h2><button id="pact-close" class="option" aria-label="Cerrar"><i class="icon i-close" aria-hidden="true"></i></button></header>
-        <p>En el claro del bosque, sin policía. Si La Cantera se raja, pierde reputación.</p>
+        <p id="pact-rules"></p>
         <div id="pact-sizes" class="options"></div>
+        <div id="pact-places" class="options"></div>
         <div id="pact-when">
           <button id="pact-earlier" class="option" aria-label="Una hora antes"><i class="icon i-minus" aria-hidden="true"></i></button>
           <div><b id="pact-hour"></b><span id="pact-wait"></span></div>
@@ -111,16 +126,60 @@
         <section id="minimap" class="steel" aria-label="Minimapa"><canvas></canvas></section>
         <section id="place" class="panel steel" hidden></section>
         <section id="squad" class="panel steel">
-          <header><i class="crest veteranos" aria-hidden="true"></i><strong id="count"></strong></header>
-          <div id="kinds"></div>
+          <header><i class="crest" data-mine aria-hidden="true"></i><strong id="count"></strong></header>
+          <div id="kinds" hidden></div>
           <div id="morale" hidden>
             <i class="icon i-morale" aria-hidden="true"></i>
-            <span>Moral</span>
             <div class="bar"><div id="morale-fill"></div></div>
             <b id="morale-value"></b>
+            <button id="scarves" class="option" hidden><i class="icon i-scarf" aria-hidden="true"></i><span id="scarves-text"></span></button>
           </div>
         </section>
-        <nav id="build" aria-label="Construir"></nav>
+        <div class="dock">
+          <nav id="build" class="drawer" aria-label="Construir" hidden></nav>
+          <section id="pact" class="drawer steel" aria-label="Pactada" hidden>
+            <strong id="pact-title"></strong>
+            <span id="pact-info" hidden></span>
+            <div id="turnout" hidden>
+              <div class="options">
+                <button id="turnout-fair" class="option"></button>
+                <button id="turnout-none" class="option">No ir</button>
+                <button id="turnout-betray" class="option"></button>
+              </div>
+              <span id="turnout-cost"></span>
+            </div>
+            <div id="roster" hidden>
+              <strong id="roster-count"></strong>
+              <ul id="roster-types"></ul>
+              <div class="options">
+                <button id="roster-best" class="option">Los mejores</button>
+                <button id="roster-selected" class="option"></button>
+              </div>
+            </div>
+            <div id="formations" hidden>
+              <div class="options"></div>
+              <span id="formation-effect"></span>
+            </div>
+            <button id="pact-look" class="option" hidden></button>
+          </section>
+          <div class="commands steel">
+            <button id="build-open" class="command" aria-expanded="false"><i class="icon i-hammer" aria-hidden="true"></i><kbd>F</kbd></button>
+            <button id="pact-open" class="command" aria-expanded="false"><i class="icon i-fist" aria-hidden="true"></i><kbd>P</kbd><b id="pact-count" hidden></b></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="perf" class="perf" hidden></div>
+      <div id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <div class="sheet paper">
+          <h2 id="pause-title">Pausa</h2>
+          <button id="pause-go" class="recruit">Seguir</button>
+          <button id="pause-sound" class="option"></button>
+          <button id="pause-perf" class="option"></button>
+          <button id="pause-again" class="option">Empezar de nuevo</button>
+          <button id="pause-leave" class="option">Salir al menú</button>
+          <dl id="pause-keys"></dl>
+        </div>
       </div>
 
       <div id="ending" role="dialog" aria-labelledby="ending-title" hidden>
@@ -128,9 +187,9 @@
           <h2 id="ending-title"></h2>
           <p id="ending-text"></p>
           <table id="stats"></table>
-          <button id="again" class="recruit">Revancha</button>
+          <div class="options"><button id="again" class="recruit"></button><button id="leave" class="option">Elegir grupo</button></div>
         </div>
       </div>
-    </div>
+    </div>
   </body>
 </html>
