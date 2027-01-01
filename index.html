@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ultra City</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-Dkz4IlZc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-d2Tfuzvg.css">
+    <script type="module" crossorigin src="./assets/index-BZk52TPL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D8bHM1qL.css">
   </head>
   <body>
     <canvas id="view"></canvas>
     <canvas id="overlay"></canvas>
     <div id="box" hidden></div>
     <form id="menu" hidden></form>
+    <form id="season" hidden></form>
     <div id="loading" class="curtain" hidden>
       <h1 id="load-place"></h1>
       <div id="versus" class="facing"></div>
@@ -48,6 +49,19 @@
             <table id="levels-table"></table>
             <p class="note">Arenga: moral que sube. Chivatazo: metros que descubre y cuánto dura. Fianza: gente que saca de una vez.</p>
             <p class="note">El nivel sube con vuestra reputación y no baja aunque la perdáis.</p>
+          </section>
+          <section id="mission" class="steel" aria-label="Misión" hidden>
+            <header><strong id="mission-title"></strong><span id="mission-phase"></span></header>
+            <p id="mission-text"></p>
+            <p id="mission-sign" hidden></p>
+            <ul id="mission-goals"></ul>
+            <button id="mission-ward" class="option" hidden>
+              <i class="icon i-car" aria-hidden="true"></i><b id="ward-name"></b><span id="ward-count"></span>
+              <span class="bar"><span id="ward-health" class="fill"></span></span>
+              <small id="ward-state"></small>
+            </button>
+            <div id="mission-heroes"></div>
+            <div id="mission-actions" class="options"></div>
           </section>
           <section id="guide" class="steel" aria-label="Guía" hidden>
             <header><strong id="guide-title"></strong><span id="guide-count"></span></header>
@@ -89,6 +103,23 @@
 
       <p id="frozen" role="status" hidden>En pausa<kbd>Espacio</kbd></p>
       <p id="alert" role="status"></p>
+
+      <div id="lesson" role="dialog" aria-labelledby="lesson-title" hidden>
+        <div class="sheet paper">
+          <img id="lesson-face" class="portrait" alt="" />
+          <div>
+            <h2 id="lesson-title"></h2>
+            <small id="lesson-who"></small>
+            <div id="lesson-text"></div>
+            <button id="lesson-go" class="recruit"></button>
+          </div>
+        </div>
+      </div>
+
+      <section id="boss" class="steel" aria-label="Jefe" hidden>
+        <strong id="boss-name"></strong><span id="boss-state" role="status"></span>
+        <div class="bar"><div id="boss-health"></div></div>
+      </section>
 
       <section id="duel" aria-label="Pactada" hidden>
         <div class="mine"><i class="crest" data-mine aria-hidden="true"></i><span data-mine="$"></span><b id="duel-mine"></b></div>
@@ -174,6 +205,7 @@
         <div class="sheet paper">
           <h2 id="pause-title">Pausa</h2>
           <button id="pause-go" class="recruit">Seguir</button>
+          <div id="pause-saves" class="options" hidden><button id="pause-save" class="option">Guardar</button><button id="pause-load" class="option">Cargar</button></div>
           <button id="pause-sound" class="option"></button>
           <button id="pause-perf" class="option"></button>
           <button id="pause-again" class="option">Empezar de nuevo</button>
@@ -181,6 +213,8 @@
           <dl id="pause-keys"></dl>
         </div>
       </div>
+
+      <div id="report" role="dialog" aria-labelledby="report-title" hidden></div>
 
       <div id="ending" role="dialog" aria-labelledby="ending-title" hidden>
         <div class="sheet paper">
